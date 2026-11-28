@@ -1,157 +1,62 @@
-
 <!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101110">
-<title>MOVEX</title>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="theme-color" content="#10120f"><title>MOVEX — Move. Evolve. Excel.</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#101110;color:#f5f5f5;font-family:Arial,sans-serif;padding-bottom:85px}
-:root{--lime:#c4f451;--card:#1b1d1b;--muted:#8c9188}
-header{padding:22px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292c29}
-.logo{font-size:26px;font-weight:900;letter-spacing:2px}
-.logo span{color:var(--lime)}
-.avatar{width:38px;height:38px;border-radius:50%;background:#303530;display:grid;place-items:center}
-.container{padding:20px}
-.greeting{color:var(--muted);font-size:14px}
-h1{font-size:26px;margin-top:8px}
-.hero{background:linear-gradient(135deg,#242b1d,#161916);border:1px solid #303a27;border-radius:22px;padding:22px;margin-top:24px}
-.hero small{color:var(--lime);letter-spacing:1px}
-.hero h2{font-size:28px;margin:14px 0}
-.hero p{color:#a6afa0;font-size:14px;line-height:1.6}
-.actions{display:flex;gap:10px;margin-top:20px}
-.btn{border:none;border-radius:14px;padding:14px;font-weight:bold;cursor:pointer}
-.primary{background:var(--lime);color:#111}
-.secondary{background:#303430;color:white}
-.actions .btn{flex:1}
-.section{margin-top:28px}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
-.sectionhead h3{font-size:18px}
-.sectionhead span{color:var(--lime);font-size:13px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{background:var(--card);border:1px solid #292c29;border-radius:18px;padding:18px;cursor:pointer}
-.tile .icon{font-size:27px}
-.tile h3{margin-top:12px}
-.tile p{color:var(--muted);font-size:13px;margin-top:6px}
-.statrow{display:flex;gap:12px}
-.stat{flex:1;background:var(--card);padding:17px;border-radius:16px}
-.stat strong{font-size:22px;color:var(--lime)}
-.stat p{font-size:12px;color:var(--muted);margin-top:6px}
-.feed{background:var(--card);border-radius:18px;padding:17px;margin-bottom:13px}
-.feeduser{display:flex;align-items:center;gap:10px}
-.feeduser .avatar{width:35px;height:35px}
-.feeduser small{color:var(--muted)}
-.feedcontent{margin-top:14px;line-height:1.6}
-.feedtag{display:inline-block;background:#292e23;color:var(--lime);padding:6px 10px;border-radius:9px;font-size:12px;margin-top:10px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#171817;border-top:1px solid #303230;display:flex;justify-content:space-around;padding:12px 4px calc(12px + env(safe-area-inset-bottom));z-index:10}
-.navitem{text-align:center;color:var(--muted);font-size:11px;cursor:pointer}
-.navitem .ico{font-size:21px;margin-bottom:4px}
-.navitem.active{color:var(--lime)}
-.hidden{display:none}
-input,textarea{background:#252825;border:1px solid #444;color:white;padding:12px;border-radius:12px;width:100%;margin-top:12px}
-button{font-size:14px}
-#toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:var(--lime);color:#111;padding:12px 20px;border-radius:20px;display:none;z-index:20}
-</style>
-</head>
-<body>
-<header>
-<div class="logo">MOVE<span>X</span></div>
-<div class="avatar">👤</div>
-</header>
+:root{--bg:#10120f;--panel:#1a1d19;--p2:#232722;--lime:#c5ff55;--text:#f5f5ef;--muted:#a3aa9c;--line:#30352e;--red:#ff7777}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,sans-serif}button,input,select,textarea{font:inherit}button{border:0;border-radius:14px;padding:13px;color:#10140c;background:var(--lime);font-weight:800;cursor:pointer}button.secondary{background:var(--p2);color:var(--text);border:1px solid var(--line)}button:disabled{opacity:.45}.app{max-width:480px;margin:auto;padding:16px 16px 100px;min-height:100vh}header{display:flex;justify-content:space-between;align-items:center;padding:8px 0 20px}.logo{font-size:24px;font-weight:950;letter-spacing:2px}.logo span{color:var(--lime)}.page{display:none}.page.active{display:block}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--lime);font-weight:800;margin:10px 0}.muted,p,small{color:var(--muted);line-height:1.5}h1{font-size:34px;line-height:1.1;margin:8px 0 12px}h2{font-size:20px;margin:10px 0}h3{font-size:16px}.card,.hero,.levelcard{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:17px;margin:13px 0}.hero{background:linear-gradient(145deg,#293522,#171b15);border-color:#394532}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid .card{margin:0;cursor:pointer}.btn{width:100%;margin:8px 0}.back{background:none;color:var(--muted);padding:8px 0}.daygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.day{background:var(--p2);border:1px solid var(--line);color:white;padding:11px 4px;font-size:12px}.day.done{border-color:#719b38;color:var(--lime)}.day.locked{opacity:.35}.bar{height:8px;background:#30342d;border-radius:10px;overflow:hidden;margin:12px 0}.bar>div{height:100%;background:var(--lime);width:0;transition:width .25s}.timerbox{text-align:center;background:linear-gradient(150deg,#293522,#171b15);border:1px solid #3b4930;border-radius:26px;padding:25px;margin:18px 0}.timer{font-size:60px;font-weight:900;color:var(--lime);font-variant-numeric:tabular-nums}.label{color:var(--muted);letter-spacing:2px;font-size:12px}.instruction{background:#252b21;border:1px solid #394532;border-radius:20px;padding:20px;margin:15px 0}.bigemoji{text-align:center;font-size:55px;padding:8px}.row{display:flex;gap:10px}.row>*{flex:1}.bottom{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:auto;background:#171a16;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px;z-index:5}.bottom button{background:none;color:var(--muted);font-size:12px;padding:6px}.bottom span{display:block;font-size:21px;margin-bottom:3px}.bottom button.active{color:var(--lime)}.bottom.hidden{display:none}.avatar-preview{width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid var(--lime);background:var(--p2);display:block;margin:12px auto}.avatar-placeholder{width:112px;height:112px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;background:var(--p2);border:3px solid var(--lime);margin:12px auto}.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:var(--lime);color:#10140c;padding:12px 18px;border-radius:30px;display:none;z-index:9;font-weight:bold;max-width:90%;text-align:center}.input{width:100%;background:var(--p2);border:1px solid var(--line);color:white;border-radius:12px;padding:12px;margin:5px 0 12px}.setrow{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.setrow button{padding:9px 11px}.feedimg{background:#293522;border-radius:14px;padding:25px;text-align:center;font-size:42px;margin:12px 0}.small{font-size:12px}.badge{display:inline-block;border:1px solid #47513d;color:var(--lime);border-radius:99px;padding:5px 9px;font-size:11px}
 
-<main id="home" class="container">
-<div class="greeting">MOVE. EVOLVE. EXCEL.</div>
-<h1>Let's get moving.</h1>
+/* Instagram-inspired tidy feed */
+.feed-post{padding:0!important;overflow:hidden;margin-bottom:18px;border-radius:22px}
+.feed-post-head{display:flex;align-items:center;gap:11px;padding:14px 16px}
+.feed-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--lime);flex-shrink:0}
+.feed-avatar-fallback{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#252922;flex-shrink:0}
+.feed-user{font-weight:750;cursor:pointer;line-height:1.2}
+.feed-meta{font-size:12px;color:#9ca39a;margin-top:3px}
+.feed-post-media{width:100%;display:block;object-fit:cover;max-height:560px;aspect-ratio:4/5;background:#222}
+.feed-post-placeholder{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#20271d,#101311);font-size:68px}
+.feed-post-body{padding:14px 16px 16px}
+.feed-actions{display:flex;gap:10px;align-items:center;margin:0 0 12px}
+.feed-action{border:0;background:transparent;color:inherit;padding:6px 8px;font-size:17px;font-weight:700}
+.feed-caption{line-height:1.5;margin:8px 0}
+.feed-caption-title{font-weight:750;margin-bottom:4px}
 
-<div class="hero">
-<small>YOUR FITNESS JOURNEY</small>
-<h2>Stronger every day.</h2>
-<p>Train smarter. Move stronger. Catat latihanmu, capai tujuanmu, dan berkembang bersama MOVEX.</p>
-<div class="actions">
-<button class="btn primary" onclick="showPage('gym')">Start Gym</button>
-<button class="btn secondary" onclick="showPage('run')">Start Run</button>
-</div>
-</div>
-
-<div class="section">
-<div class="sectionhead"><h3>Your Activity</h3></div>
-<div class="statrow">
-<div class="stat"><strong>0</strong><p>Workout</p></div>
-<div class="stat"><strong>0 km</strong><p>Running distance</p></div>
-<div class="stat"><strong>0</strong><p>Days streak</p></div>
-</div>
-</div>
-
-<div class="section">
-<div class="sectionhead"><h3>Training</h3></div>
-<div class="grid">
-<div class="tile" onclick="showPage('gym')"><div class="icon">🏋️</div><h3>Gym</h3><p>Strength & workout</p></div>
-<div class="tile" onclick="showPage('run')"><div class="icon">🏃</div><h3>Running</h3><p>Run & track distance</p></div>
-<div class="tile" onclick="showPage('progress')"><div class="icon">📈</div><h3>Progress</h3><p>Your fitness journey</p></div>
-<div class="tile" onclick="showPage('feed')"><div class="icon">🌎</div><h3>Community</h3><p>Share & connect</p></div>
-</div>
-</div>
-
-<div class="section">
-<div class="sectionhead"><h3>Community Feed</h3><span onclick="showPage('feed')">See all</span></div>
-<div class="feed">
-<div class="feeduser"><div class="avatar">💪</div><div><b>MOVEX Community</b><br><small>Welcome to MOVEX</small></div></div>
-<div class="feedcontent">Setiap perjalanan dimulai dari satu langkah. Selamat datang di MOVEX!</div>
-<div class="feedtag">#MoveEvolveExcel</div>
-</div>
-</div>
-</main>
-
-<section id="gym" class="container hidden">
-<div class="greeting">TRAINING MODE</div><h1>Gym Workout</h1>
-<div class="hero"><small>STRENGTH</small><h2>Ready to train?</h2><p>Workout tracker akan membantu mencatat latihan, set, repetisi, dan bebanmu.</p><button class="btn primary" style="margin-top:15px" onclick="toast('Gym tracker akan segera dikembangkan!')">Start Workout</button></div>
-</section>
-
-<section id="run" class="container hidden">
-<div class="greeting">TRAINING MODE</div><h1>Running</h1>
-<div class="hero"><small>RUN TRACKER</small><h2>Every step counts.</h2><p>Modul running akan menjadi tempat mencatat jarak, waktu, pace dan perjalanan lari.</p><button class="btn primary" style="margin-top:15px" onclick="toast('Running tracker akan segera dikembangkan!')">Start Running</button></div>
-</section>
-
-<section id="progress" class="container hidden">
-<div class="greeting">YOUR JOURNEY</div><h1>Progress</h1>
-<div class="hero"><h2>Your progress starts here.</h2><p>Statistik latihan akan ditampilkan di halaman ini.</p></div>
-</section>
-
-<section id="feed" class="container hidden">
-<div class="greeting">MOVEX COMMUNITY</div><h1>Community</h1>
-<div class="hero"><h2>Share your journey.</h2><p>Berbagi hasil gym, lari, foto, dan cerita latihan dengan komunitas.</p><button class="btn primary" style="margin-top:15px" onclick="toast('Fitur posting akan segera dikembangkan!')">+ Create Post</button></div>
-<div class="section"><div class="feed"><b>🌎 MOVEX</b><p class="feedcontent">Community feed akan segera hadir.</p></div></div>
-</section>
-
-<section id="profile" class="container hidden">
-<div class="greeting">YOUR ACCOUNT</div><h1>Profile</h1>
-<div class="hero"><h2>Welcome to MOVEX</h2><p>Profil, personal records, target, dan informasi pengguna akan tersedia di sini.</p></div>
-</section>
-
-<nav class="bottom">
-<div class="navitem active" onclick="showPage('home',this)"><div class="ico">⌂</div>Home</div>
-<div class="navitem" onclick="showPage('gym',this)"><div class="ico">🏋</div>Gym</div>
-<div class="navitem" onclick="showPage('run',this)"><div class="ico">🏃</div>Run</div>
-<div class="navitem" onclick="showPage('feed',this)"><div class="ico">🌎</div>Community</div>
-<div class="navitem" onclick="showPage('profile',this)"><div class="ico">👤</div>Profile</div>
-</nav>
-
-<div id="toast"></div>
-
-<script>
-function showPage(id,el){
-document.querySelectorAll('main,section.container').forEach(p=>p.classList.add('hidden'));
-document.getElementById(id).classList.remove('hidden');
-document.querySelectorAll('.navitem').forEach(n=>n.classList.remove('active'));
-if(el)el.classList.add('active');
-}
-function toast(msg){
-let t=document.getElementById('toast');
-t.textContent=msg;t.style.display='block';
-setTimeout(()=>t.style.display='none',2500);
-}
-</script>
-</body>
-</html>
+/* multi-photo carousel and fullscreen post viewer */
+.feed-carousel{position:relative;overflow:hidden;background:#151815}
+.feed-carousel-track{display:flex;transition:transform .25s ease}
+.feed-carousel-track img{width:100%;flex:0 0 100%;aspect-ratio:4/5;object-fit:cover}
+.feed-carousel-nav{position:absolute;top:50%;transform:translateY(-50%);border:0;border-radius:50%;background:rgba(0,0,0,.55);color:white;width:38px;height:38px;font-size:22px}
+.feed-carousel-nav.prev{left:10px}.feed-carousel-nav.next{right:10px}
+.feed-dots{display:flex;justify-content:center;gap:5px;padding:9px}
+.feed-dot{width:6px;height:6px;border-radius:50%;background:#667065}.feed-dot.active{background:var(--lime);width:8px;height:8px}
+.feed-count{position:absolute;right:12px;top:12px;background:rgba(0,0,0,.65);color:white;padding:5px 9px;border-radius:14px;font-size:12px}
+.photo-viewer{position:fixed;inset:0;background:#080908;z-index:9999;display:flex;flex-direction:column;color:white}
+.photo-viewer-top{display:flex;align-items:center;justify-content:space-between;padding:14px}
+.photo-viewer-img{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
+.photo-viewer-img img{max-width:100%;max-height:100%;object-fit:contain}
+.photo-viewer-caption{padding:16px 18px 28px;background:#121512}
+.photo-viewer-caption .name{font-weight:800;margin-bottom:8px}
+</style></head>
+<body><div class="toast" id="toast"></div><div class="app"><header><div class="logo">MOVE<span>X</span></div><div id="headerIcon">✦</div></header>
+<section class="page active" id="loginpage"><div class="eyebrow">MOVE. EVOLVE. EXCEL.</div><h1>Welcome to<br>MOVEX.</h1><p>Masuk atau buat akun untuk memulai perjalanan latihanmu.</p><div class="card"><label>Email</label><input class="input" type="email" id="entryemail" placeholder="email@example.com" autocomplete="email"><label>Password</label><input class="input" type="password" id="entrypassword" placeholder="Minimal 6 karakter" autocomplete="current-password"><button class="btn" onclick="entrySignIn()">LOGIN</button><button class="secondary btn" onclick="entrySignUp()">BUAT AKUN</button><div id="entryauthstatus" class="small"></div></div><p class="small">MOVEX · Move. Evolve. Excel.</p></section>
+<section class="page" id="home"><div class="eyebrow">MOVE. EVOLVE. EXCEL.</div><h1>Build your<br>stronger self.</h1><p>Train, progress, and connect.</p><div class="hero"><div class="eyebrow">YOUR TRAINING HUB</div><h2 id="greeting">Ready to move?</h2><p id="homeStats">Keep showing up. Progress follows.</p><button class="btn" onclick="show('progress')">LIHAT PROGRES →</button></div><div class="grid"><div class="card" onclick="show('gym')"><div style="font-size:32px">🏋️</div><h2>Gym</h2><p>Latihan kekuatan</p></div><div class="card" onclick="show('running')"><div style="font-size:32px">🏃</div><h2>Lari</h2><p>Program lari</p></div><div class="card" onclick="show('progress')"><div style="font-size:32px">📈</div><h2>Progress</h2><p>Training history</p></div><div class="card" onclick="show('community')"><div style="font-size:32px">🌐</div><h2>Community</h2><p>Training feed</p></div><div class="card" onclick="show('profile')"><div style="font-size:32px">👤</div><h2>Profile</h2><p>Your athlete profile</p></div></div></section>
+<section class="page" id="running"><button class="back" onclick="show('home')">← Home</button><div class="eyebrow">RUNNING COACH</div><h1>Your running journey.</h1><p>Progress from beginner to advanced with structured sessions.</p><div id="levelcards"></div><button class="btn secondary" onclick="show('gps')">GPS FREE RUN →</button></section>
+<section class="page" id="days"><button class="back" onclick="show('running')">← Levels</button><div class="eyebrow" id="leveleyebrow"></div><h1 id="levelheading"></h1><p id="levelintro"></p><div class="card"><div class="row"><div><b id="progresslabel"></b><small> sessions complete</small></div><div style="text-align:right"><b id="percent"></b></div></div><div class="bar"><div id="levelbar"></div></div></div><div class="daygrid" id="daygrid"></div></section>
+<section class="page" id="detail"><button class="back" onclick="show('days')">← Program</button><div class="eyebrow" id="detailday"></div><h1>Session overview.</h1><div class="hero"><h2 id="intervalinfo"></h2><p>Warm-up · Run/Walk · Cool-down</p></div><div class="card"><h2>Today</h2><p>🔥 Warm-up · 5 min</p><p id="runinfo"></p><p>🧘 Cool-down · 5 min</p><p class="small">Easy pace: you should still be able to talk. Stop if you feel unwell.</p></div><button class="btn" onclick="warmStart()">MULAI LATIHAN →</button></section>
+<section class="page" id="warm"><button class="back" onclick="show('detail')">← Session</button><div class="eyebrow">WARM-UP</div><h1>Persiapkan tubuh.</h1><div class="timerbox"><div class="label">WARM-UP MOVEMENT</div><div class="timer" id="warmtimer">01:00</div></div><div class="bar"><div id="warmbar"></div></div><div class="instruction"><div class="bigemoji" id="warmemoji"></div><h2 id="warmtitle"></h2><p id="warmdesc"></p></div><button class="btn" onclick="warmNext()">NEXT →</button><button class="btn secondary" onclick="startRun()">SKIP</button></section>
+<section class="page" id="session"><button class="back" onclick="exitSession()">← Exit</button><div class="eyebrow" id="sessionday"></div><h1 id="phasetitle"></h1><div class="timerbox"><div class="label" id="phaselabel"></div><div class="timer" id="maintimer">5</div><p id="phasesub"></p></div><div class="bar"><div id="sessionbar"></div></div><div class="center" id="roundlabel"></div><div class="instruction"><div class="bigemoji" id="phaseemoji"></div><h2 id="coachmsg"></h2><p id="phasedesc"></p></div><button class="btn" id="control" onclick="control()">START</button><button class="btn secondary" onclick="voiceToggle()">🔊 VOICE COACH</button></section>
+<section class="page" id="cool"><div class="eyebrow">COOL-DOWN</div><h1>Pendinginan.</h1><div class="timerbox"><div class="label">MOVEMENT</div><div class="timer" id="cooltimer">01:00</div></div><div class="instruction"><div class="bigemoji" id="coolemoji"></div><h2 id="cooltitle"></h2><p id="cooldesc"></p></div><button class="btn" onclick="coolNext()">NEXT →</button><button class="btn secondary" onclick="finish()">FINISH</button></section>
+<section class="page" id="unlock"><div class="bigemoji">🏆</div><div class="eyebrow">PROGRAM COMPLETE</div><h1 id="unlocktitle">Congratulations!</h1><div class="hero"><h2 id="unlocknext"></h2><p id="unlockmsg"></p></div><button class="btn" onclick="show('running')">VIEW LEVELS →</button><button class="btn secondary" onclick="show('home')">HOME</button></section>
+<section class="page" id="gym"><button class="back" onclick="show('home')">← Home</button><div class="eyebrow">MOVEX STRENGTH COACH</div><h1>Bangun kekuatan.</h1><p>Structured gym progression using the equipment available in your gym.</p><div id="gymlevelcards"></div></section>
+<section class="page" id="gymdays"><button class="back" onclick="show('gym')">← Levels</button><div class="eyebrow" id="gymleveleyebrow"></div><h1 id="gymlevelheading"></h1><p id="gymlevelintro"></p><div class="card"><b id="gymprogresslabel"></b><div class="bar"><div id="gymlevelbar"></div></div></div><div class="daygrid" id="gymdaygrid"></div></section>
+<section class="page" id="gymdetail"><button class="back" onclick="show('gymdays')">← Program</button><div class="eyebrow" id="gymdetailday"></div><h1>Ringkasan latihan.</h1><div class="hero"><h2 id="gymdetailtitle"></h2><p id="gymdetaildesc"></p></div><div id="gymdetailitems"></div><button class="btn" onclick="gymWarmStart()">MULAI LATIHAN →</button></section>
+<section class="page" id="gymwarm"><button class="back" onclick="gymExit()">← Exit</button><div class="eyebrow">WARM-UP</div><h1>Prepare your body.</h1><div class="timerbox"><div class="label">MOVEMENT</div><div class="timer" id="gymwarmtimer">01:00</div></div><div class="instruction"><div class="bigemoji" id="gymwarmemoji"></div><h2 id="gymwarmtitle"></h2><p id="gymwarmdesc"></p></div><button class="btn" onclick="gymWarmNext()">NEXT →</button><button class="btn secondary" onclick="gymActiveStart()">SKIP</button></section>
+<section class="page" id="gymactive"><button class="back" onclick="gymExit()">← Exit</button><div class="eyebrow" id="gymactiveday"></div><h1 id="gymactiveheading"></h1><div id="gymactiveitems"></div><div class="timerbox"><div class="label">REST TIMER</div><div class="timer" id="gymresttimer">01:30</div><div class="row"><button onclick="gymRestStart()">START</button><button class="secondary" onclick="gymRestReset()">RESET</button></div></div><button class="btn" onclick="gymActiveFinish()">FINISH SESSION →</button></section>
+<section class="page" id="gymcool"><div class="eyebrow">COOL-DOWN</div><h1>Pulihkan tubuh.</h1><div class="timerbox"><div class="label">MOVEMENT</div><div class="timer" id="gymcooltimer">01:00</div></div><div class="instruction"><div class="bigemoji" id="gymcoolemoji"></div><h2 id="gymcooltitle"></h2><p id="gymcooldesc"></p></div><button class="btn" onclick="gymCoolNext()">NEXT →</button><button class="btn secondary" onclick="gymSaveFinish()">FINISH</button></section>
+<section class="page" id="gymsummary"><div class="bigemoji">🏆</div><div class="eyebrow">SESSION COMPLETE</div><h1 id="gymsummarytitle">Nice work!</h1><div class="hero"><h2 id="gymsummarymsg"></h2><p>Your sets and loads are saved locally.</p></div><button class="btn" onclick="show('gym')">VIEW GYM LEVELS →</button><button class="btn secondary" onclick="show('home')">HOME</button></section>
+<section class="page" id="library"><button class="back" onclick="show('home')">← Home</button><div class="eyebrow">EXERCISE LIBRARY</div><h1>Learn the movement.</h1><input class="input" id="libsearch" placeholder="Search exercise..." oninput="renderLibrary()"><div id="librarylist"></div></section>
+<section class="page" id="gps"><button class="back" onclick="show('home')">← Home</button><div class="eyebrow">GPS RUN</div><h1>Free run.</h1><p>GPS tracking requires location permission and a browser/device with GPS.</p><div class="timerbox"><div class="label">TIME</div><div class="timer" id="gpstime">00:00</div><div class="row"><div><div class="label">DISTANCE</div><h2 id="gpsdist">0.00 km</h2></div><div><div class="label">PACE</div><h2 id="gpspace">--:-- /km</h2></div></div><div id="gpsstatus" class="small">GPS idle</div></div><button class="btn" id="gpsbtn" onclick="gpsToggle()">START GPS RUN</button><button class="btn secondary" onclick="gpsSave()">SAVE RUN</button><div id="gpsmap" class="card small">Route tracking visualization will be shown here while tracking (coordinates stay in this browser prototype).</div></section>
+<section class="page" id="community"><button class="back" onclick="show('home')">← Home</button><div class="eyebrow">MOVEX COMMUNITY</div><h1>Training feed.</h1><button class="btn" onclick="openPostPage()">＋ BAGIKAN LATIHAN</button><div id="feed"></div></section>
+<section class="page" id="postpage"><button class="back" onclick="show('community')">← Kembali ke Feed</button><div class="eyebrow">ACTIVITY POST</div><h1>Bagikan latihan.</h1><div class="card"><label>Foto latihan</label><input class="input" id="postphoto" multiple accept="image/*" type="file" accept="image/*" onchange="previewPostPhoto()"><div id="postpreview"></div><label>Judul</label><input class="input" id="posttitle" placeholder="Contoh: Full Body Day 1"><label>Keterangan</label><textarea class="input" id="posttext" rows="4" placeholder="Ceritakan latihanmu hari ini..."></textarea><button class="btn" onclick="postCreate()">POSTING KE PROFIL →</button></div></section>
+<section class="page" id="commentpage"><button class="back" onclick="show('community')">← Kembali ke Feed</button><div class="eyebrow">COMMENTS</div><h1>Komentar.</h1><div id="commentlist"></div><div class="card"><textarea class="input" id="commentinput" rows="3" placeholder="Tulis komentar..."></textarea><button class="btn" onclick="commentSubmit()">KIRIM KOMENTAR</button></div></section>
+<section class="page" id="userprofile"><button class="back" onclick="show('community')">← Feed</button><div class="eyebrow">ATHLETE PROFILE</div><h1 id="userprofilename"></h1><div id="userprofileposts"></div></section>
+<section class="page" id="progress"><button class="back" onclick="show('home')">← Home</button><div class="eyebrow">YOUR JOURNEY</div><h1>Progress.</h1><div class="hero"><h2 id="totaldone"></h2><p id="currentlevel"></p><p id="progresssummary"></p></div><div id="history"></div><h2>Gym log</h2><div id="gymlog"></div><h2>Run log</h2><div id="runlog"></div></section>
+<section class="page" id="profile"><button class="back" onclick="show('home')">← Home</button><div class="eyebrow">ATHLETE PROFILE</div><h1>Your profile.</h1><div class="card"><label>Foto profil</label><div id="avatarPreviewWrap"></div><input class="input" type="file" id="profilephoto" accept="image/*" onchange="profilePhotoSelect(event)"><label>Display name</label><input class="input" id="profilename" placeholder="Your name"><label>Bio</label><textarea class="input" id="profilebio" rows="3" placeholder="Your fitness journey..."></textarea><label>Tinggi badan (cm)</label><input class="input" id="profileheight" type="number" min="0" placeholder="Contoh: 170"><label>Berat badan (kg)</label><input class="input" id="profileweight" type="number" min="0" step=".1" placeholder="Contoh: 65"><label>Olahraga pilihan</label><select class="input" id="profilesport"><option>Gym & Running</option><option>Running</option><option>Gym</option></select><button class="btn" onclick="profileSave()">SAVE PROFILE</button></div><div class="card"><div class="eyebrow">CLOUD ACCOUNT</div><h2>Supabase account</h2><div id="authstatus" class="small">Checking connection...</div><div id="authform"><label>Email</label><input class="input" type="email" id="authemail" placeholder="email@example.com" autocomplete="email"><label>Password</label><input class="input" type="password" id="authpassword" placeholder="Minimum 6 characters" autocomplete="current-password"><button class="btn" onclick="movexSignUp()">CREATE ACCOUNT</button><button class="secondary" onclick="movexSignIn()">SIGN IN</button></div><button class="secondary" id="signoutbtn" style="display:none" onclick="movexSignOut()">SIGN OUT</button></div><div class="card"><h2>About prototype</h2><p class="small">This prototype stores your profile and training records locally on this device. Accounts, cloud sync, cross-device social feed, and APK packaging require backend and app-build infrastructure.</p><button class="secondary" onclick="exportData()">EXPORT MY DATA</button><button class="secondary" onclick="resetData()">RESET LOCAL DATA</button></div></section>
+</div><nav class="bottom"><button class="act
