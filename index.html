@@ -15,7 +15,7 @@ h1{font-size:34px;line-height:1.1;margin:8px 0 12px}h2{font-size:20px;margin:10p
 button{border:0;border-radius:14px;padding:13px;color:#10140c;background:var(--lime);font-weight:800;cursor:pointer;font:inherit}
 button.secondary{background:var(--p2);color:var(--text);border:1px solid var(--line)}button:disabled{opacity:.5}
 .btn{width:100%;margin:8px 0}.input{width:100%;background:var(--p2);border:1px solid var(--line);color:white;border-radius:12px;padding:12px;margin:5px 0 12px;font:inherit}
-label{display:block;font-size:14px}.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:14px}select.input{appearance:auto}.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .grid .card{margin:0;cursor:pointer}.bottom{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:auto;background:#171a16;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px;z-index:5}
 .bottom button{background:none;color:var(--muted);font-size:12px;padding:6px}.bottom span{display:block;font-size:21px;margin-bottom:3px}.bottom.hidden{display:none}
 .status{min-height:42px;background:#202820;color:#d7ff91;padding:10px;border-radius:10px;margin:10px 0;font-size:14px;white-space:pre-wrap}
@@ -32,11 +32,14 @@ label{display:block;font-size:14px}.page{display:none}.page.active{display:block
 <div class="status" id="entryauthstatus">Menghubungkan...</div></div><p class="small">MOVEX · Move. Evolve. Excel.</p></section>
 <section class="page" id="home"><div class="eyebrow">MOVE. EVOLVE. EXCEL.</div><h1>Build your<br>stronger self.</h1><p>Train, progress, and connect.</p><div class="hero"><div class="eyebrow">YOUR TRAINING HUB</div><h2 id="greeting">Ready to move?</h2><p id="homeStats">Move. Evolve. Excel.</p><button class="btn" onclick="showPage('progress')">LIHAT PROGRES →</button></div>
 <div class="grid"><div class="card" onclick="showPage('gym')"><div style="font-size:32px">🏋️</div><h2>Gym</h2><p>Latihan kekuatan</p></div><div class="card" onclick="showPage('running')"><div style="font-size:32px">🏃</div><h2>Lari</h2><p>Program lari</p></div><div class="card" onclick="showPage('progress')"><div style="font-size:32px">📈</div><h2>Progress</h2><p>Training history</p></div><div class="card" onclick="showPage('community')"><div style="font-size:32px">🌐</div><h2>Community</h2><p>Training feed</p></div><div class="card" onclick="showPage('profile')"><div style="font-size:32px">👤</div><h2>Profile</h2><p>Your athlete profile</p></div></div></section>
-<section class="page" id="gym"><button class="secondary" onclick="showPage('home')">← Home</button><div class="eyebrow">STRENGTH COACH</div><h1>Gym</h1><div class="hero"><h2>Program gym</h2><p>Bagian program latihan akan disambungkan kembali setelah sistem autentikasi berhasil diuji.</p></div></section>
+<section class="page" id="gym"><button class="secondary" onclick="showPage('home')">← Home</button><div class="eyebrow">STRENGTH COACH</div><h1>Gym Tracker</h1><p>Catat latihan, set, repetisi, dan beban. Data disimpan ke akun MOVEX.</p>
+<div class="card"><label>Nama sesi</label><input class="input" id="gymTitle" value="Strength Training"><label>Pilih latihan</label><select class="input" id="exerciseSelect"><option>Squat</option><option>Leg Press</option><option>Chest Press</option><option>Lat Pulldown</option><option>Seated Row</option><option>Shoulder Press</option><option>Leg Curl</option><option>Leg Extension</option><option>Romanian Deadlift</option><option>Plank</option><option>Push-up</option><option>Other</option></select><button class="secondary btn" id="addExerciseBtn">+ TAMBAH LATIHAN</button><div id="exerciseList"></div><button class="btn" id="saveGymBtn">SELESAIKAN & SIMPAN</button><p class="status" id="gymStatus">Tambahkan latihan ke sesi ini.</p></div>
+<div class="card"><h2>Rest Timer</h2><div style="font-size:44px;font-weight:900;text-align:center" id="restDisplay">01:30</div><div class="grid"><button class="secondary" id="rest90">90 detik</button><button class="secondary" id="rest120">120 detik</button></div><button class="btn" id="restStart">MULAI TIMER</button><button class="secondary btn" id="restStop">RESET</button></div>
+<div class="card"><h2>Riwayat Gym</h2><div id="gymHistory">Memuat...</div><button class="secondary btn" id="reloadGymHistory">Refresh riwayat</button></div></section>
 <section class="page" id="running"><button class="secondary" onclick="showPage('home')">← Home</button><div class="eyebrow">RUNNING COACH</div><h1>Running</h1><div class="hero"><h2>Program lari</h2><p>Program progresif dan GPS run akan dibangun pada tahap berikutnya.</p></div></section>
 <section class="page" id="progress"><button class="secondary" onclick="showPage('home')">← Home</button><div class="eyebrow">YOUR JOURNEY</div><h1>Progress.</h1><div class="hero"><h2>Akun berhasil terhubung.</h2><p>Dashboard autentikasi MOVEX berjalan. Modul statistik dan aktivitas akan diintegrasikan bertahap.</p></div></section>
 <section class="page" id="community"><button class="secondary" onclick="showPage('home')">← Home</button><div class="eyebrow">MOVEX COMMUNITY</div><h1>Community.</h1><div class="card"><p>Feed komunitas dan posting foto akan diaktifkan pada fase berikutnya.</p></div></section>
-<section class="page" id="profile"><button class="secondary" onclick="showPage('home')">← Home</button><div class="eyebrow">ATHLETE PROFILE</div><h1>Profile.</h1><div class="card"><p id="profileEmail"></p><p id="authstatus"></p><div style="display:flex;align-items:center;gap:14px;margin:15px 0"><div id="avatarPreview" style="width:76px;height:76px;border-radius:50%;background:#293522;border:2px solid var(--lime);display:grid;place-items:center;font-size:30px;overflow:hidden">👤</div><div><label>URL foto profil</label><input class="input" id="avatarUrl" placeholder="https://..."><button class="secondary" id="previewAvatarBtn">Preview</button></div></div><label>Nama lengkap</label><input class="input" id="fullName" placeholder="Nama kamu"><label>Bio</label><textarea class="input" id="bio" rows="3" placeholder="Ceritakan sedikit tentang dirimu"></textarea><div class="grid"><div><label>Tinggi (cm)</label><input class="input" type="number" id="heightCm" placeholder="170"></div><div><label>Berat (kg)</label><input class="input" type="number" id="weightKg" placeholder="65"></div></div><button class="btn" id="saveProfileBtn">SIMPAN PROFIL</button><p id="profileStatus" class="status">Profil belum dimuat.</p><button class="secondary btn" id="signoutBtn">SIGN OUT</button></div></section>
+<section class="page" id="profile"><button class="secondary" onclick="showPage('home')">← Home</button><div class="eyebrow">ATHLETE PROFILE</div><h1>Profile.</h1><div class="card"><p id="profileEmail"></p><p id="authstatus"></p><div style="display:flex;align-items:center;gap:14px;margin:15px 0"><div id="avatarPreview" style="width:76px;height:76px;border-radius:50%;background:#293522;border:2px solid var(--lime);display:grid;place-items:center;font-size:30px;overflow:hidden">👤</div><div style="flex:1"><label>Foto profil</label><input class="input" id="avatarFile" type="file" accept="image/*"><p class="status" id="avatarUploadStatus">Pilih foto dari galeri.</p></div></div><label>Nama lengkap</label><input class="input" id="fullName" placeholder="Nama kamu"><label>Bio</label><textarea class="input" id="bio" rows="3" placeholder="Ceritakan sedikit tentang dirimu"></textarea><div class="grid"><div><label>Tinggi (cm)</label><input class="input" type="number" id="heightCm" placeholder="170"></div><div><label>Berat (kg)</label><input class="input" type="number" id="weightKg" placeholder="65"></div></div><button class="btn" id="saveProfileBtn">SIMPAN PROFIL</button><p id="profileStatus" class="status">Profil belum dimuat.</p><button class="secondary btn" id="signoutBtn">SIGN OUT</button></div></section>
 </div>
 <nav class="bottom hidden" id="bottomNav"><button onclick="showPage('home')"><span>⌂</span>Home</button><button onclick="showPage('gym')"><span>🏋️</span>Gym</button><button onclick="showPage('running')"><span>🏃</span>Run</button><button onclick="showPage('progress')"><span>▤</span>Progress</button><button onclick="showPage('profile')"><span>♙</span>Profile</button></nav>
 <script type="module">
@@ -50,7 +53,7 @@ function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block'
 window.showPage=function(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');$('bottomNav').classList.toggle('hidden',id==='loginpage');}
 async function signIn(){const email=$('entryemail').value.trim(),password=$('entrypassword').value;if(!email||!password){status('Masukkan email dan password.');return} $('loginBtn').disabled=true;$('signupBtn').disabled=true;status('Sedang login...');try{const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;if(data.session)enterApp(data.user)}catch(e){status('Login gagal: '+e.message)}finally{$('loginBtn').disabled=false;$('signupBtn').disabled=false}}
 async function signUp(){const email=$('entryemail').value.trim(),password=$('entrypassword').value;if(!email||!password){status('Masukkan email dan password.');return}if(password.length<6){status('Password minimal 6 karakter.');return}$('loginBtn').disabled=true;$('signupBtn').disabled=true;status('Membuat akun...');try{const {data,error}=await supabase.auth.signUp({email,password});if(error)throw error;if(data.session){enterApp(data.user)}else{status('Pendaftaran berhasil. Periksa email untuk verifikasi, lalu login.')}}catch(e){status('Pendaftaran gagal: '+e.message)}finally{$('loginBtn').disabled=false;$('signupBtn').disabled=false}}
-function enterApp(user){currentUser=user;$('profileEmail').textContent=user?.email||'Akun MOVEX';$('authstatus').textContent='Status: login aktif';$('greeting').textContent='Welcome, athlete!';$('homeStats').textContent='Akun MOVEX berhasil terhubung.';showPage('home');loadProfile(user);toast('Berhasil masuk MOVEX')}
+function enterApp(user){currentUser=user;$('profileEmail').textContent=user?.email||'Akun MOVEX';$('authstatus').textContent='Status: login aktif';$('greeting').textContent='Welcome, athlete!';$('homeStats').textContent='Akun MOVEX berhasil terhubung.';showPage('home');loadProfile(user);loadGymHistory();toast('Berhasil masuk MOVEX')}
 let currentUser=null;
 async function loadProfile(user){
  currentUser=user; $('profileEmail').textContent=user?.email||'Akun MOVEX';
@@ -62,22 +65,87 @@ async function loadProfile(user){
   $('bio').value=data.bio||'';
   $('heightCm').value=data.height_cm??'';
   $('weightKg').value=data.weight_kg??'';
-  $('avatarUrl').value=data.avatar_url||'';
   showAvatar(data.avatar_url);
   $('profileStatus').textContent='Profil berhasil dimuat.';
  }catch(e){$('profileStatus').textContent='Gagal memuat profil: '+e.message}
 }
+let selectedAvatarFile=null;
 function showAvatar(url){const el=$('avatarPreview');if(url){el.innerHTML='';const im=document.createElement('img');im.src=url;im.alt='Foto profil';im.style='width:100%;height:100%;object-fit:cover';im.onerror=()=>{el.textContent='👤'};el.appendChild(im)}else el.textContent='👤'}
+function previewSelectedAvatar(file){if(!file)return;const el=$('avatarPreview');el.innerHTML='';const im=document.createElement('img');im.src=URL.createObjectURL(file);im.alt='Preview foto';im.style='width:100%;height:100%;object-fit:cover';el.appendChild(im);$('avatarUploadStatus').textContent='Foto dipilih: '+file.name;}
 async function saveProfile(){
  if(!currentUser)return;
  const full_name=$('fullName').value.trim();
  if(!full_name){$('profileStatus').textContent='Nama lengkap wajib diisi.';return}
  $('saveProfileBtn').disabled=true;$('profileStatus').textContent='Menyimpan...';
- const payload={full_name,bio:$('bio').value.trim(),avatar_url:$('avatarUrl').value.trim()||null,height_cm:$('heightCm').value?Number($('heightCm').value):null,weight_kg:$('weightKg').value?Number($('weightKg').value):null,updated_at:new Date().toISOString()};
- try{const {error}=await supabase.from('profiles').update(payload).eq('id',currentUser.id);if(error)throw error;$('profileStatus').textContent='Profil berhasil disimpan!';$('greeting').textContent='Welcome, '+full_name+'!';toast('Profil tersimpan')}catch(e){$('profileStatus').textContent='Gagal menyimpan: '+e.message}finally{$('saveProfileBtn').disabled=false}
+ let avatarUrl=null;
+ try{
+  const {data:existing,error:readErr}=await supabase.from('profiles').select('avatar_url').eq('id',currentUser.id).single();
+  if(readErr)throw readErr;avatarUrl=existing?.avatar_url||null;
+  if(selectedAvatarFile){
+   $('avatarUploadStatus').textContent='Mengunggah foto...';
+   const ext=(selectedAvatarFile.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+   const path=currentUser.id+'/avatar-'+Date.now()+'.'+ext;
+   const {error:uploadErr}=await supabase.storage.from('avatars').upload(path,selectedAvatarFile,{upsert:true,contentType:selectedAvatarFile.type});
+   if(uploadErr)throw uploadErr;
+   const {data:urlData}=supabase.storage.from('avatars').getPublicUrl(path);avatarUrl=urlData.publicUrl;
+  }
+  const payload={full_name,bio:$('bio').value.trim(),avatar_url:avatarUrl,height_cm:$('heightCm').value?Number($('heightCm').value):null,weight_kg:$('weightKg').value?Number($('weightKg').value):null,updated_at:new Date().toISOString()};
+  const {error}=await supabase.from('profiles').update(payload).eq('id',currentUser.id);if(error)throw error;selectedAvatarFile=null;
+  $('avatarUploadStatus').textContent='Foto profil tersimpan.';
+$('profileStatus').textContent='Profil berhasil disimpan!';$('greeting').textContent='Welcome, '+full_name+'!';toast('Profil tersimpan')}catch(e){$('profileStatus').textContent='Gagal menyimpan: '+e.message}finally{$('saveProfileBtn').disabled=false}
 }
+
+let gymDraft=[], restSeconds=90, restInterval=null, gymStartedAt=null;
+function renderGymDraft(){
+ const box=$('exerciseList');box.innerHTML='';
+ gymDraft.forEach((ex,i)=>{
+  const card=document.createElement('div');card.className='card';
+  card.innerHTML=`<h2>${ex.name}</h2><button class="secondary" data-remove="${i}">Hapus latihan</button><div class="grid"><div><label>Set</label><input class="input" type="number" min="1" max="12" value="${ex.sets.length}" data-sets="${i}"></div><div><label>Tambah set</label><button class="secondary" data-addset="${i}">+ Set</button></div></div><div id="sets-${i}"></div>`;
+  const setbox=card.querySelector(`#sets-${i}`);
+  ex.sets.forEach((set,j)=>{const row=document.createElement('div');row.className='grid';row.innerHTML=`<div><label>Set ${j+1} · Reps</label><input class="input" type="number" min="0" value="${set.reps}" data-reps="${i}-${j}"></div><div><label>Berat (kg)</label><input class="input" type="number" min="0" step="0.5" value="${set.weight}" data-weight="${i}-${j}"></div>`;setbox.appendChild(row)});
+  card.querySelector(`[data-remove="${i}"]`).onclick=()=>{gymDraft.splice(i,1);renderGymDraft()};
+  card.querySelector(`[data-addset="${i}"]`).onclick=()=>{ex.sets.push({reps:10,weight:0});renderGymDraft()};
+  card.querySelector(`[data-sets="${i}"]`).onchange=e=>{let n=Math.max(1,Math.min(12,Number(e.target.value)||1));while(ex.sets.length<n)ex.sets.push({reps:10,weight:0});while(ex.sets.length>n)ex.sets.pop();renderGymDraft()};
+  card.querySelectorAll('[data-reps]').forEach(inp=>inp.onchange=()=>{let [a,b]=inp.dataset.reps.split('-');gymDraft[a].sets[b].reps=Number(inp.value)});
+  card.querySelectorAll('[data-weight]').forEach(inp=>inp.onchange=()=>{let [a,b]=inp.dataset.weight.split('-');gymDraft[a].sets[b].weight=Number(inp.value)});
+  box.appendChild(card);
+ });
+}
+function addExerciseToDraft(){
+ const name=$('exerciseSelect').value;if(gymDraft.some(e=>e.name===name)){toast('Latihan sudah ditambahkan');return}
+ gymDraft.push({name,sets:[{reps:10,weight:0},{reps:10,weight:0},{reps:10,weight:0}]});
+ gymStartedAt=gymStartedAt||new Date();renderGymDraft();$('gymStatus').textContent=`${gymDraft.length} latihan dalam sesi.`;
+}
+async function saveGymSession(){
+ if(!currentUser){$('gymStatus').textContent='Login terlebih dahulu.';return}
+ if(!gymDraft.length){$('gymStatus').textContent='Tambahkan setidaknya satu latihan.';return}
+ $('saveGymBtn').disabled=true;$('gymStatus').textContent='Menyimpan sesi...';
+ try{
+  const title=$('gymTitle').value.trim()||'Gym Training';
+  const {data:activity,error}=await supabase.from('activities').insert({user_id:currentUser.id,sport:'gym',title,started_at:(gymStartedAt||new Date()).toISOString(),completed_at:new Date().toISOString(),notes:null}).select('id').single();
+  if(error)throw error;
+  const rows=[];gymDraft.forEach(ex=>ex.sets.forEach((s,j)=>rows.push({activity_id:activity.id,user_id:currentUser.id,exercise_name:ex.name,set_number:j+1,reps:Number(s.reps)||0,weight_kg:Number(s.weight)||0})));
+  const {error:setsError}=await supabase.from('gym_sets').insert(rows);if(setsError)throw setsError;
+  $('gymStatus').textContent='Sesi gym berhasil tersimpan!';
+  toast('Latihan tersimpan ke MOVEX');gymDraft=[];gymStartedAt=null;renderGymDraft();loadGymHistory();
+ }catch(e){$('gymStatus').textContent='Gagal menyimpan: '+e.message}
+ finally{$('saveGymBtn').disabled=false}
+}
+async function loadGymHistory(){
+ if(!currentUser){$('gymHistory').textContent='Login terlebih dahulu';return}
+ $('gymHistory').textContent='Memuat riwayat...';
+ try{const {data,error}=await supabase.from('activities').select('id,title,completed_at,duration_seconds,gym_sets(exercise_name,set_number,reps,weight_kg)').eq('user_id',currentUser.id).eq('sport','gym').order('completed_at',{ascending:false}).limit(10);if(error)throw error;
+ if(!data?.length){$('gymHistory').textContent='Belum ada sesi gym tersimpan.';return}
+ $('gymHistory').innerHTML=data.map(a=>`<div class="card"><strong>${a.title||'Gym session'}</strong><p>${new Date(a.completed_at).toLocaleDateString('id-ID')}</p><p>${(a.gym_sets||[]).length} set tercatat</p><ul>${(a.gym_sets||[]).map(s=>`<li>${s.exercise_name} · Set ${s.set_number}: ${s.reps} reps × ${s.weight_kg} kg</li>`).join('')}</ul></div>`).join('')
+ }catch(e){$('gymHistory').textContent='Gagal memuat riwayat: '+e.message}
+}
+function setRest(n){restSeconds=n;renderRest()}
+function renderRest(){ $('restDisplay').textContent=String(Math.floor(restSeconds/60)).padStart(2,'0')+':'+String(restSeconds%60).padStart(2,'0')}
+function startRest(){if(restInterval)clearInterval(restInterval);restInterval=setInterval(()=>{if(restSeconds<=1){restSeconds=0;clearInterval(restInterval);restInterval=null;renderRest();toast('Waktu istirahat selesai!');return}restSeconds--;renderRest()},1000)}
+function resetRest(){if(restInterval)clearInterval(restInterval);restInterval=null;restSeconds=90;renderRest()}
+
 async function signOut(){const {error}=await supabase.auth.signOut();if(error){toast(error.message);return}showPage('loginpage');$('bottomNav').classList.add('hidden');status('Kamu telah logout.')}
-$('loginBtn').addEventListener('click',signIn);$('signupBtn').addEventListener('click',signUp);$('signoutBtn').addEventListener('click',signOut);$('saveProfileBtn').addEventListener('click',saveProfile);$('previewAvatarBtn').addEventListener('click',()=>showAvatar($('avatarUrl').value.trim()));
+$('loginBtn').addEventListener('click',signIn);$('signupBtn').addEventListener('click',signUp);$('signoutBtn').addEventListener('click',signOut);$('saveProfileBtn').addEventListener('click',saveProfile);$('avatarFile').addEventListener('change',e=>{selectedAvatarFile=e.target.files?.[0]||null;previewSelectedAvatar(selectedAvatarFile)});$('addExerciseBtn').addEventListener('click',addExerciseToDraft);$('saveGymBtn').addEventListener('click',saveGymSession);$('reloadGymHistory').addEventListener('click',loadGymHistory);$('rest90').addEventListener('click',()=>setRest(90));$('rest120').addEventListener('click',()=>setRest(120));$('restStart').addEventListener('click',startRest);$('restStop').addEventListener('click',resetRest);
 $('entrypassword').addEventListener('keydown',e=>{if(e.key==='Enter')signIn()});
 try{const {data:{session}}=await supabase.auth.getSession();if(session)enterApp(session.user);else status('Siap. Login atau buat akun MOVEX.')}catch(e){status('Gagal memeriksa session: '+e.message)}
 supabase.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_IN'&&session)enterApp(session.user);if(event==='SIGNED_OUT'){showPage('loginpage')}})
