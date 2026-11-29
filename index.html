@@ -42,8 +42,10 @@ label{display:block;font-size:14px}select.input{appearance:auto}.page{display:no
 <section class="page" id="profile"><button class="secondary" onclick="showPage('home')">← Home</button><div class="eyebrow">ATHLETE PROFILE</div><h1>Profile.</h1><div class="card"><p id="profileEmail"></p><p id="authstatus"></p><div style="display:flex;align-items:center;gap:14px;margin:15px 0"><div id="avatarPreview" style="width:76px;height:76px;border-radius:50%;background:#293522;border:2px solid var(--lime);display:grid;place-items:center;font-size:30px;overflow:hidden">👤</div><div style="flex:1"><label>Foto profil</label><input class="input" id="avatarFile" type="file" accept="image/*"><p class="status" id="avatarUploadStatus">Pilih foto dari galeri.</p></div></div><label>Nama lengkap</label><input class="input" id="fullName" placeholder="Nama kamu"><label>Bio</label><textarea class="input" id="bio" rows="3" placeholder="Ceritakan sedikit tentang dirimu"></textarea><div class="grid"><div><label>Tinggi (cm)</label><input class="input" type="number" id="heightCm" placeholder="170"></div><div><label>Berat (kg)</label><input class="input" type="number" id="weightKg" placeholder="65"></div></div><button class="btn" id="saveProfileBtn">SIMPAN PROFIL</button><p id="profileStatus" class="status">Profil belum dimuat.</p><button class="secondary btn" id="signoutBtn">SIGN OUT</button></div></section>
 </div>
 <nav class="bottom hidden" id="bottomNav"><button onclick="showPage('home')"><span>⌂</span>Home</button><button onclick="showPage('gym')"><span>🏋️</span>Gym</button><button onclick="showPage('running')"><span>🏃</span>Run</button><button onclick="showPage('progress')"><span>▤</span>Progress</button><button onclick="showPage('profile')"><span>♙</span>Profile</button></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script type="module">
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+if (!window.supabase || !window.supabase.createClient) { document.getElementById("entryauthstatus").textContent="Gagal memuat library Supabase. Periksa koneksi internet lalu refresh."; throw new Error("Supabase JS library failed to load"); }
+const createClient = window.supabase.createClient;
 const SUPABASE_URL='https://pvkrqxdzkwrsngedbohk.supabase.co';
 const SUPABASE_KEY='sb_publishable_Ulr2541aukxiA1jaC1Yc2w_0Dxp2e3x';
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -114,10 +116,4 @@ function renderGymDraft(){
   card.querySelector(`[data-sets="${i}"]`).onchange=e=>{let n=Math.max(1,Math.min(12,Number(e.target.value)||1));while(ex.sets.length<n)ex.sets.push({reps:10,weight:0});while(ex.sets.length>n)ex.sets.pop();renderGymDraft()};
   card.querySelectorAll('[data-reps]').forEach(inp=>inp.onchange=()=>{let [a,b]=inp.dataset.reps.split('-');gymDraft[a].sets[b].reps=Number(inp.value)});
   card.querySelectorAll('[data-weight]').forEach(inp=>inp.onchange=()=>{let [a,b]=inp.dataset.weight.split('-');gymDraft[a].sets[b].weight=Number(inp.value)});
-  box.appendChild(card);
- });
-}
-function addExerciseToDraft(){
- const name=$('exerciseSelect').value;if(gymDraft.some(e=>e.name===name)){toast('Latihan sudah ditambahkan');return}
- gymDraft.push({name,sets:[{reps:10,weight:0},{reps:10,weight:0},{reps:10,weight:0}]});
- gymStartedAt=gymStartedAt||new Date();renderGym
+  box.appendChild
