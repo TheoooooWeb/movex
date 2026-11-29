@@ -36,7 +36,7 @@ label{display:block;font-size:14px}.page{display:none}.page.active{display:block
 <section class="page" id="running"><button class="secondary" onclick="showPage('home')">← Home</button><div class="eyebrow">RUNNING COACH</div><h1>Running</h1><div class="hero"><h2>Program lari</h2><p>Program progresif dan GPS run akan dibangun pada tahap berikutnya.</p></div></section>
 <section class="page" id="progress"><button class="secondary" onclick="showPage('home')">← Home</button><div class="eyebrow">YOUR JOURNEY</div><h1>Progress.</h1><div class="hero"><h2>Akun berhasil terhubung.</h2><p>Dashboard autentikasi MOVEX berjalan. Modul statistik dan aktivitas akan diintegrasikan bertahap.</p></div></section>
 <section class="page" id="community"><button class="secondary" onclick="showPage('home')">← Home</button><div class="eyebrow">MOVEX COMMUNITY</div><h1>Community.</h1><div class="card"><p>Feed komunitas dan posting foto akan diaktifkan pada fase berikutnya.</p></div></section>
-<section class="page" id="profile"><button class="secondary" onclick="showPage('home')">← Home</button><div class="eyebrow">ATHLETE PROFILE</div><h1>Profile.</h1><div class="card"><p id="profileEmail"></p><p id="authstatus"></p><button class="secondary btn" id="signoutBtn">SIGN OUT</button></div></section>
+<section class="page" id="profile"><button class="secondary" onclick="showPage('home')">← Home</button><div class="eyebrow">ATHLETE PROFILE</div><h1>Profile.</h1><div class="card"><p id="profileEmail"></p><div style="display:flex;align-items:center;gap:14px;margin:15px 0"><div id="avatarPreview" style="width:76px;height:76px;border-radius:50%;background:#293522;border:2px solid var(--lime);display:grid;place-items:center;font-size:30px;overflow:hidden">👤</div><div><label>URL foto profil</label><input class="input" id="avatarUrl" placeholder="https://..."><button class="secondary" id="previewAvatarBtn">Preview</button></div></div><label>Nama lengkap</label><input class="input" id="fullName" placeholder="Nama kamu"><label>Bio</label><textarea class="input" id="bio" rows="3" placeholder="Ceritakan sedikit tentang dirimu"></textarea><div class="grid"><div><label>Tinggi (cm)</label><input class="input" type="number" id="heightCm" placeholder="170"></div><div><label>Berat (kg)</label><input class="input" type="number" id="weightKg" placeholder="65"></div></div><button class="btn" id="saveProfileBtn">SIMPAN PROFIL</button><p id="profileStatus" class="status">Profil belum dimuat.</p><button class="secondary btn" id="signoutBtn">SIGN OUT</button></div></section>
 </div>
 <nav class="bottom hidden" id="bottomNav"><button onclick="showPage('home')"><span>⌂</span>Home</button><button onclick="showPage('gym')"><span>🏋️</span>Gym</button><button onclick="showPage('running')"><span>🏃</span>Run</button><button onclick="showPage('progress')"><span>▤</span>Progress</button><button onclick="showPage('profile')"><span>♙</span>Profile</button></nav>
 <script type="module">
@@ -50,9 +50,34 @@ function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block'
 window.showPage=function(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');$('bottomNav').classList.toggle('hidden',id==='loginpage');}
 async function signIn(){const email=$('entryemail').value.trim(),password=$('entrypassword').value;if(!email||!password){status('Masukkan email dan password.');return} $('loginBtn').disabled=true;$('signupBtn').disabled=true;status('Sedang login...');try{const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;if(data.session)enterApp(data.user)}catch(e){status('Login gagal: '+e.message)}finally{$('loginBtn').disabled=false;$('signupBtn').disabled=false}}
 async function signUp(){const email=$('entryemail').value.trim(),password=$('entrypassword').value;if(!email||!password){status('Masukkan email dan password.');return}if(password.length<6){status('Password minimal 6 karakter.');return}$('loginBtn').disabled=true;$('signupBtn').disabled=true;status('Membuat akun...');try{const {data,error}=await supabase.auth.signUp({email,password});if(error)throw error;if(data.session){enterApp(data.user)}else{status('Pendaftaran berhasil. Periksa email untuk verifikasi, lalu login.')}}catch(e){status('Pendaftaran gagal: '+e.message)}finally{$('loginBtn').disabled=false;$('signupBtn').disabled=false}}
-function enterApp(user){$('profileEmail').textContent=user?.email||'Akun MOVEX';$('authstatus').textContent='Status: login aktif';$('greeting').textContent='Welcome, athlete!';$('homeStats').textContent='Akun MOVEX berhasil terhubung.';showPage('home');toast('Berhasil masuk MOVEX')}
+function enterApp(user){currentUser=user;$('profileEmail').textContent=user?.email||'Akun MOVEX';$('authstatus').textContent='Status: login aktif';$('greeting').textContent='Welcome, athlete!';$('homeStats').textContent='Akun MOVEX berhasil terhubung.';showPage('home');loadProfile(user);toast('Berhasil masuk MOVEX')}
+let currentUser=null;
+async function loadProfile(user){
+ currentUser=user; $('profileEmail').textContent=user?.email||'Akun MOVEX';
+ $('profileStatus').textContent='Memuat profil...';
+ try{
+  const {data,error}=await supabase.from('profiles').select('*').eq('id',user.id).single();
+  if(error) throw error;
+  $('fullName').value=data.full_name||'';
+  $('bio').value=data.bio||'';
+  $('heightCm').value=data.height_cm??'';
+  $('weightKg').value=data.weight_kg??'';
+  $('avatarUrl').value=data.avatar_url||'';
+  showAvatar(data.avatar_url);
+  $('profileStatus').textContent='Profil berhasil dimuat.';
+ }catch(e){$('profileStatus').textContent='Gagal memuat profil: '+e.message}
+}
+function showAvatar(url){const el=$('avatarPreview');if(url){el.innerHTML='';const im=document.createElement('img');im.src=url;im.alt='Foto profil';im.style='width:100%;height:100%;object-fit:cover';im.onerror=()=>{el.textContent='👤'};el.appendChild(im)}else el.textContent='👤'}
+async function saveProfile(){
+ if(!currentUser)return;
+ const full_name=$('fullName').value.trim();
+ if(!full_name){$('profileStatus').textContent='Nama lengkap wajib diisi.';return}
+ $('saveProfileBtn').disabled=true;$('profileStatus').textContent='Menyimpan...';
+ const payload={full_name,bio:$('bio').value.trim(),avatar_url:$('avatarUrl').value.trim()||null,height_cm:$('heightCm').value?Number($('heightCm').value):null,weight_kg:$('weightKg').value?Number($('weightKg').value):null,updated_at:new Date().toISOString()};
+ try{const {error}=await supabase.from('profiles').update(payload).eq('id',currentUser.id);if(error)throw error;$('profileStatus').textContent='Profil berhasil disimpan!';$('greeting').textContent='Welcome, '+full_name+'!';toast('Profil tersimpan')}catch(e){$('profileStatus').textContent='Gagal menyimpan: '+e.message}finally{$('saveProfileBtn').disabled=false}
+}
 async function signOut(){const {error}=await supabase.auth.signOut();if(error){toast(error.message);return}showPage('loginpage');$('bottomNav').classList.add('hidden');status('Kamu telah logout.')}
-$('loginBtn').addEventListener('click',signIn);$('signupBtn').addEventListener('click',signUp);$('signoutBtn').addEventListener('click',signOut);
+$('loginBtn').addEventListener('click',signIn);$('signupBtn').addEventListener('click',signUp);$('signoutBtn').addEventListener('click',signOut);$('saveProfileBtn').addEventListener('click',saveProfile);$('previewAvatarBtn').addEventListener('click',()=>showAvatar($('avatarUrl').value.trim()));
 $('entrypassword').addEventListener('keydown',e=>{if(e.key==='Enter')signIn()});
 try{const {data:{session}}=await supabase.auth.getSession();if(session)enterApp(session.user);else status('Siap. Login atau buat akun MOVEX.')}catch(e){status('Gagal memeriksa session: '+e.message)}
 supabase.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_IN'&&session)enterApp(session.user);if(event==='SIGNED_OUT'){showPage('loginpage')}})
